@@ -8,13 +8,16 @@ function parsePercentage(str: string): number {
   return parseFloat(clean) / 100;
 }
 
-function parseMbValue(mb: string, keepPrefix: boolean): number | string {
+function parseMbValue(mb: string, keepPrefix: boolean, useOriginalBehavior: boolean): number | string {
   if (keepPrefix) {
     // Mantém qualquer prefixo e retorna como string
     return mb;
+  } else if (useOriginalBehavior) {
+    // Comportamento original: remove apenas "20N" especificamente
+    const cleanMb = mb.replace('20N', '').replace('%', '').replace(',', '.');
+    return parseFloat(cleanMb) / 100;
   } else {
-    // Remove qualquer prefixo alfanumérico e converte para número
-    // Regex: remove letras e números no início, seguidos de números, vírgulas, pontos e %
+    // Comportamento novo: remove qualquer prefixo alfanumérico
     const cleanMb = mb.replace(/^[A-Za-z0-9]+/, '').replace('%', '').replace(',', '.');
     return parseFloat(cleanMb) / 100;
   }
@@ -24,6 +27,7 @@ export async function POST(req: NextRequest) {
   const formData = await req.formData();
   const file = formData.get('file') as File;
   const keepPrefix = formData.get('keepPrefix') === 'true';
+  const useOriginalBehavior = formData.get('useOriginalBehavior') === 'true';
 
   if (!file) {
     return NextResponse.json({ error: 'Arquivo não enviado.' }, { status: 400 });
@@ -43,7 +47,7 @@ export async function POST(req: NextRequest) {
   const data = rows.map(row => {
     const [mb, fee] = row.split(delimiter).map(s => s.trim());
     return {
-      mb: parseMbValue(mb, keepPrefix),
+      mb: parseMbValue(mb, keepPrefix, useOriginalBehavior),
       fee: parsePercentage(fee)
     };
   });
