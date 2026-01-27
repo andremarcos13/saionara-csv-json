@@ -2,24 +2,12 @@ import { NextRequest, NextResponse } from 'next/server';
 
 export const runtime = 'edge'; // Para deploy rápido na Vercel
 
-// Função para arredondar números e evitar problemas de precisão de ponto flutuante
-function roundToDecimal(num: number, decimals: number = 3): number {
-  // Se o número for muito próximo de zero, retorna 0
-  if (Math.abs(num) < 1e-10) {
-    return 0;
-  }
-  const factor = Math.pow(10, decimals);
-  const rounded = Math.round(num * factor) / factor;
-  // Se após arredondar ficar muito próximo de zero, retorna 0
-  return Math.abs(rounded) < 1e-10 ? 0 : rounded;
-}
-
 function parseValue(str: string): number {
   // Remove % e troca vírgula por ponto
   const clean = str.replace('%', '').replace(',', '.');
   const num = parseFloat(clean) / 100;
-  // Arredonda para evitar problemas de precisão
-  return roundToDecimal(num, 3);
+  // Arredonda para 4 casas decimais para evitar problemas de precisão de ponto flutuante
+  return Math.round(num * 10000) / 10000;
 }
 
 export async function POST(req: NextRequest) {
