@@ -310,6 +310,53 @@ a {
   box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
 }
 
+.oriental-label {
+  display: block;
+  color: var(--primary);
+  font-size: 0.95rem;
+  font-weight: 500;
+  margin-bottom: 8px;
+  letter-spacing: 0.02em;
+}
+
+.oriental-text-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.5);
+  color: var(--foreground);
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.oriental-text-input:hover {
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.7);
+}
+
+.oriental-text-input:focus {
+  outline: none;
+  border-color: var(--primary);
+  background: rgba(255, 255, 255, 0.9);
+  box-shadow: 0 0 0 3px rgba(139, 69, 19, 0.1);
+}
+
+@media (prefers-color-scheme: dark) {
+  .oriental-text-input {
+    background: rgba(26, 26, 26, 0.5);
+    border-color: var(--border);
+  }
+  
+  .oriental-text-input:hover {
+    background: rgba(26, 26, 26, 0.7);
+  }
+  
+  .oriental-text-input:focus {
+    background: rgba(26, 26, 26, 0.9);
+  }
+}
+
 .oriental-button {
   background: linear-gradient(135deg, var(--primary), var(--secondary));
   color: white;
